@@ -303,10 +303,11 @@ r.text = "공정성 확보 장치"
 set_font(r, size=15, bold=True, color=NAVY)
 
 add_bullets(s, [
-    "모든 채점 항목은 제출 자료의 문장을 인용한 뒤 점수 부여 — 근거 없는 채점 무효",
+    "심사 AI가 Skill을 직접 실행해 재현 여부를 실측 — 자기 신고 서술이 아닌 실행 결과로 채점",
+    "모든 채점 항목은 제출 자료(또는 실행 결과)의 근거를 인용한 뒤 점수 부여 — 근거 없는 채점 무효",
     "제출물에 정보가 없으면(미기재) 해당 세부항목 0점 처리 — 추측 채점 금지",
     "Claude·GPT·Gemini 3사 총점 차이가 15점을 넘으면 자동 평균 대신 사람이 재검토",
-], MARGIN_X, Inches(3.4), Inches(11.5), Inches(2.2), size=15, gap_after=10)
+], MARGIN_X, Inches(3.4), Inches(11.5), Inches(2.6), size=14, gap_after=8)
 
 footer(s, "P.O.A 8월 공모전")
 
@@ -316,16 +317,17 @@ y0 = add_title(s, "채점 기준 (100점)", kicker="05")
 
 headers = ["항목", "배점", "핵심 질문"]
 rows = [
-    ["재사용성", "35", "남이 바로 갖다 써서 같은 결과를 낼 수 있나"],
-    ["임팩트", "30", "시간 절감·품질 개선이 정량으로 증명됐나"],
+    ["재사용성", "25", "심사 AI가 직접 실행했을 때 같은 결과가 재현되나"],
+    ["임팩트", "25", "시간 절감·품질 개선이 정량으로 증명됐나"],
+    ["범용성", "15", "그룹원 다수가 공통으로 쓸 수 있나"],
     ["완성도", "20", "사용 가이드대로 실제로 재현되나"],
     ["창의성", "15", "문제 발굴과 해법이 참신한가"],
 ]
-add_table(s, headers, rows, MARGIN_X, y0, Inches(11.5), Inches(2.6),
+add_table(s, headers, rows, MARGIN_X, y0, Inches(11.5), Inches(2.9),
           col_widths=[Inches(2.5), Inches(1.5), Inches(7.5)])
 
-add_box(s, "배점 합계  100점   —   재사용성·확산 가능성에 가장 높은 가중치 부여",
-        MARGIN_X, Inches(4.5), Inches(11.5), Inches(0.6), size=14.5)
+add_box(s, "배점 합계  100점   —   재사용성·임팩트에 가장 높은 가중치(각 25점) 부여",
+        MARGIN_X, Inches(4.8), Inches(11.5), Inches(0.6), size=14.5)
 
 footer(s, "P.O.A 8월 공모전")
 
